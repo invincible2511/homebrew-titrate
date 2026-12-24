@@ -1,0 +1,37 @@
+name: Update
+
+# Every day, and on demand: move the formula to the latest titrate-ai on PyPI, test it, and commit only if it passes.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Move to the latest release on PyPI
+        id: update
+        run: echo "version=$(python3 update.py)" >> "$GITHUB_OUTPUT"
+      - name: Install, test and audit the updated formula
+        if: steps.update.outputs.version != ''
+        run: bash test.sh
+      - name: Commit the update
+        if: steps.update.outputs.version != ''
+        env:
+          VERSION: ${{ steps.update.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "feat: titrate $VERSION"
+          git push -q

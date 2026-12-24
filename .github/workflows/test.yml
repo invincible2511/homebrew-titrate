@@ -16,12 +16,4 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install, test and audit the formula from a local tap
-        run: |
-          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-          brew tap-new --no-git local/check
-          cp Formula/titrate.rb "$(brew --repository local/check)/Formula/"
-          brew install local/check/titrate
-          brew test local/check/titrate
-          brew audit --formula local/check/titrate
-          titrate route "write a rubric for my essay task" | head -1 | grep creating-assessment-rubrics
+      - run: bash test.sh
