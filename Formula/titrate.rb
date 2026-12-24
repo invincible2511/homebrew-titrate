@@ -12,7 +12,7 @@ class Titrate < Formula
   def install
     (bin/"titrate").write <<~SH
       #!/bin/bash
-      exec "#{Formula["uv"].opt_bin}/uvx" --from "titrate-ai[mcp]==#{version}" titrate "$@"
+      exec "#{formula_opt_bin("uv")}/uvx" --from "titrate-ai[mcp]==#{version}" titrate "$@"
     SH
   end
 
