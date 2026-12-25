@@ -1,8 +1,8 @@
 class Titrate < Formula
   desc "Tested AI skills that load only when a task needs them"
   homepage "https://invincible2511.github.io/titrate/"
-  url "https://files.pythonhosted.org/packages/d7/ed/5265dca84783d911524079764c145a05047b9544984295034d79ac06968c/titrate_ai-0.5.0.tar.gz"
-  sha256 "ae6cbcf31ed0e5c462188319c68463c2f60cff90695ff2c7f076eb45f6a9419d"
+  url "https://files.pythonhosted.org/packages/05/c5/3e85e64fe995814f6f011315f3297cf2e2e46a1bda9421a966018dc2fb3a/titrate_ai-0.6.0.tar.gz"
+  sha256 "12b3ad8136545f96b330d28d89863534118dd8e6b0d93e31117107cabab19a02"
   license "MIT"
 
   depends_on "uv"
